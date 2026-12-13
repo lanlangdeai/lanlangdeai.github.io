@@ -430,6 +430,7 @@ aside#sidebar a.button {
 
 .nav-item .nav-img {
     float: left;
+    margin-bottom: 40px;
     width: 35px;
     height: 35px;
     border-radius: 50%;

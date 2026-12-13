@@ -1,183 +1,48 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-  <meta http-equiv="Cache-Control" content="no-transform" />
-  <meta http-equiv="Cache-Control" content="no-siteapp" />
-  <meta name="applicable-device" content="pc,mobile">
-  <meta name="keywords" content="蓝狼云,运维,运维博客,运维开发,X-wolf,ops,sre,linux,devops,python,django,nginx" />
-  <meta name="description" content="" />
-  <link rel="stylesheet" href="/css/main.css" type="text/css" />
-  <link rel="shortcut icon" href="/images/lanlang.ico" />
-
-  <!-- Begin SEO tag -->
-  <title>蓝狼云导航</title>
-  <meta property="og:locale" content="zh_CN" />
-  <meta property="og:site_name" content="蓝狼云导航" />
-  <meta property="og:url" content="https://lanlangdeai.github.io/" />
-  <meta property="og:title" content="咖啡吧导航" />
-  <meta property="og:description" content="蓝狼云导航" />
-  <link rel="canonical" href="https://lanlangdeai.github.io/" />
-  <!-- End SEO tag -->
-
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-WGHQ8X5J');</script>
-  <!-- End Google Tag Manager -->
-
-<!-- 百度统计 start -->
-<script>
-  var _hmt = _hmt || [];
-  (function() {
-    var hm = document.createElement("script");
-    hm.src = "https://hm.baidu.com/hm.js?03a87b206be5bef1dc6cf00d6d52299a";
-    var s = document.getElementsByTagName("script")[0]; 
-    s.parentNode.insertBefore(hm, s);
-  })();
-  </script>
-  <!-- 百度统计 end -->
-
-
-</head>
-
-<body data-rsssl=1>
-  <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WGHQ8X5J"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
-  <div class="header">
-    <div class="container">
-      <a class="site" href="/">蓝狼云导航</a>
-      <nav class="header-menu">
-        <ul>
-          <li class="current-menu-item"><a href="/">首页</a></li>
-          <li class=""><a href="/it.html">IT</a></li>
-          <li class=""><a href="/article.html">博文</a></li>
-          <li class=""><a href="/develop.html">生态</a></li>
-          <li class=""><a href="/tools.html">工具</a></li>
-          <li class=""><a href="https://www.cnblogs.com/xingxia" target="_blank">我的博客</a></li>
-        </ul>
-      </nav>
+---
+layout: navigation
+permalink: /
+sections:
+  - cards:
+      - name: "哔哩哔哩"
+        url: "https://www.bilibili.com/"
+        icon: "bili.png"
+        description: "二次元社区，学习网站"
+      - name: "蓝桥云课"
+        url: "https://www.lanqiao.cn/courses/"
+        icon: "lanqiao.ico"
+        description: "蓝桥云课,IT培训,IT教育,编程,在线编程,Linux,Linux教程,Linux操作系统,Python,Python教程,Python基础教程,Java,Java编程,C语言,大数据,Node.js,Hadoop,PHP,Docker,Git,R,SQL,MongoDB,Redis,Swift,Spark,在线实验,IT在线教育,编程入门,项目训练,项目实践,webIDE"
+      - name: "慕课网"
+        url: "https://www.imooc.com/"
+        icon: "muke.ico"
+        description: "慕课网（IMOOC）是IT技能学习平台。慕课网(IMOOC)课程涉及JAVA、前端、Python、大数据等60类主流技术语言，覆盖了面试就业、职业成长、自我提升等需求场景，帮助用户实现从技能提升到岗位提升的能力闭环。"
+      - name: "阿良教育"
+        url: "https://www.aliangedu.cn/"
+        icon: "aliang.png"
+        description: "阿良教育「官网」-专业Linux、Kubernetes、Python、Golang、DevOps、云原生等进阶实战培训"
+      - name: "segmentfault"
+        url: "https://segmentfault.com/"
+        icon: "segmentfault.ico"
+        description: "SegmentFault 思否是中国专业的开发者技术社区。我们以技术问答、技术博客、技术课程、技术资讯为核心的产品形态，为开发者提供纯粹、高质的技术交流平台。"
+      - name: "稀土掘金"
+        url: "https://juejin.cn/"
+        icon: "xitujuejin.svg"
+        description: "掘金,稀土,Vue.js,前端面试题,Kotlin,ReactNative,Python"
+      - name: "LearnKu"
+        url: "https://learnku.com/"
+        icon: "learnku.png"
+        description: "Laravel,Go,PHP,Python,Vue.js,Java,MySQL,Rust,LK,Elasticsearch,F2E 前端,程序员,Server,Database,DevTools,Computer Science,手机开发,AdonisJS"
+---
+<section class="sousuo">
+  <div class="search">
+    <div class="search-box">
+      <img class="search-icon" src="">
+      <input type="text" id="txt" class="search-input" placeholder="点击左侧图标可选择搜索引擎；按回车搜索">
+      <button class="search-btn" id="search-btn"><img
+          src="/images/sou0.png"></button>
+    </div>
+    <!-- 搜索引擎 -->
+    <div class="search-engine" style="display: none;">
+      <ul class="search-engine-list"></ul>
     </div>
   </div>
-  <!-- header -->
-
-  <div id="content-wrapper">
-    <div class="container">
-
-      <section class="sousuo">
-        <div class="search">
-          <div class="search-box">
-            <img class="search-icon" src="">
-            <input type="text" id="txt" class="search-input" placeholder="点击左侧图标可选择搜索引擎；按回车搜索">
-            <button class="search-btn" id="search-btn"><img
-                src="/images/sou0.png"></button>
-          </div>
-          <!-- 搜索引擎 -->
-          <div class="search-engine" style="display: none;">
-            <ul class="search-engine-list"></ul>
-          </div>
-        </div>
-      </section>
-
-      <div class="nav-cell clearfix">
-        <ul class="nav-list">
-          
-
-          <li>
-            <a class="nav-item clearfix" href="https://www.bilibili.com/" target="_blank">
-              <div class="nav-img"
-                style="margin-bottom:40px;background-image: url(/images/bili.png);">
-              </div>
-              <div class="nav-name">哔哩哔哩</div>
-              <p>二次元社区，学习网站</p>
-            </a>
-          </li>
-
-          <li>
-            <a class="nav-item clearfix" href="https://www.lanqiao.cn/courses/" target="_blank">
-              <div class="nav-img"
-                style="margin-bottom:40px;background-image: url(/images/lanqiao.ico);">
-              </div>
-              <div class="nav-name">蓝桥云课</div>
-              <p>蓝桥云课,IT培训,IT教育,编程,在线编程,Linux,Linux教程,Linux操作系统,Python,Python教程,Python基础教程,Java,Java编程,C语言,大数据,Node.js,Hadoop,PHP,Docker,Git,R,SQL,MongoDB,Redis,Swift,Spark,在线实验,IT在线教育,编程入门,项目训练,项目实践,webIDE</p>
-            </a>
-          </li>
-
-          <li>
-            <a class="nav-item clearfix" href="https://www.imooc.com/" target="_blank">
-              <div class="nav-img"
-                style="margin-bottom:40px;background-image: url(/images/muke.ico);">
-              </div>
-              <div class="nav-name">慕课网</div>
-              <p>慕课网（IMOOC）是IT技能学习平台。慕课网(IMOOC)课程涉及JAVA、前端、Python、大数据等60类主流技术语言，覆盖了面试就业、职业成长、自我提升等需求场景，帮助用户实现从技能提升到岗位提升的能力闭环。</p>
-            </a>
-          </li>
-
-          <li>
-            <a class="nav-item clearfix" href="https://www.aliangedu.cn/" target="_blank">
-              <div class="nav-img"
-                style="margin-bottom:40px;background-image: url(/images/aliang.png);">
-              </div>
-              <div class="nav-name">阿良教育</div>
-              <p>阿良教育「官网」-专业Linux、Kubernetes、Python、Golang、DevOps、云原生等进阶实战培训</p>
-            </a>
-          </li>
-
-          <li>
-            <a class="nav-item clearfix" href="https://segmentfault.com/" target="_blank">
-              <div class="nav-img"
-                style="margin-bottom:40px;background-image: url(/images/segmentfault.ico);">
-              </div>
-              <div class="nav-name">segmentfault</div>
-              <p>SegmentFault 思否是中国专业的开发者技术社区。我们以技术问答、技术博客、技术课程、技术资讯为核心的产品形态，为开发者提供纯粹、高质的技术交流平台。</p>
-            </a>
-          </li>
-
-          <li>
-            <a class="nav-item clearfix" href="https://juejin.cn/" target="_blank">
-              <div class="nav-img"
-                style="margin-bottom:40px;background-image: url(/images/xitujuejin.svg);">
-              </div>
-              <div class="nav-name">稀土掘金</div>
-              <p>掘金,稀土,Vue.js,前端面试题,Kotlin,ReactNative,Python</p>
-            </a>
-          </li>
-
-          <li>
-            <a class="nav-item clearfix" href="https://learnku.com/" target="_blank">
-              <div class="nav-img"
-                style="margin-bottom:40px;background-image: url(/images/learnku.png);">
-              </div>
-              <div class="nav-name">LearnKu</div>
-              <p>Laravel,Go,PHP,Python,Vue.js,Java,MySQL,Rust,LK,Elasticsearch,F2E 前端,程序员,Server,Database,DevTools,Computer Science,手机开发,AdonisJS</p>
-            </a>
-          </li>
-
-
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <!-- footer -->
-  <footer class="footer">
-    <div class="container clearfix">
-      <div class="copy"> © 2024 <a href="https://github.com/lanlangdeai" target="_blank">蓝狼</a></div>
-
-      <!-- <div class="link">
-        <a href="/" target="_blank">关于本站</a>
-        <a href="/" target="_blank">回到首页</a>
-      </div> -->
-    </div>
-  </footer>
-
-  <script src="/js/main.js"></script>
-</body>
-
-</html>
+</section>

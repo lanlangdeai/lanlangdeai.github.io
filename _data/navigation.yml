@@ -1,0 +1,13 @@
+- label: 首页
+  url: /
+- label: IT
+  url: /it.html
+- label: 博文
+  url: /article.html
+- label: 生态
+  url: /develop.html
+- label: 工具
+  url: /tools.html
+- label: 我的博客
+  url: https://www.cnblogs.com/xingxia
+  external: true

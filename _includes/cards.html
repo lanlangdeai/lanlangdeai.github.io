@@ -1,0 +1,18 @@
+{% for section in page.sections %}
+  {% if section.hidden %}{% continue %}{% endif %}
+  <div class="nav-cell clearfix">
+    {% if section.title %}<h2>{{ section.title | escape }}</h2>{% endif %}
+    <ul class="nav-list">
+      {% for card in section.cards %}
+        {% if card.hidden %}{% continue %}{% endif %}
+        <li>
+          <a class="nav-item clearfix" href="{{ card.url | escape }}" target="_blank" rel="noopener">
+            <div class="nav-img" style="background-image: url('/images/{{ card.icon | escape }}')"></div>
+            <div class="nav-name">{{ card.name | escape }}</div>
+            <p>{{ card.description | escape }}</p>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endfor %}

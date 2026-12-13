@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  {% assign menu_item = site.data.navigation | where: "url", page.url | first %}
+  {% capture title %}{% if page.url != "/" %}{{ menu_item.label }} - {% endif %}{{ site.title }}{% endcapture %}
+  {% assign description = page.description | default: site.title %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <meta http-equiv="Cache-Control" content="no-transform">
+  <meta http-equiv="Cache-Control" content="no-siteapp">
+  <meta name="applicable-device" content="pc,mobile">
+  <meta name="keywords" content="蓝狼云,运维,运维博客,运维开发,X-wolf,ops,sre,linux,devops,python,django,nginx">
+  <meta name="description" content="{{ description | escape }}">
+  <title>{{ title | escape }}</title>
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:title" content="{{ title | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="shortcut icon" href="/images/lanlang.ico">
+  <script>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WGHQ8X5J');
+  </script>
+  <script>
+    var _hmt = _hmt || [];
+    (function() {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?03a87b206be5bef1dc6cf00d6d52299a";
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(hm, s);
+    })();
+  </script>
+</head>
+<body data-rsssl="1">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WGHQ8X5J"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div class="header">
+    <div class="container">
+      <a class="site" href="/">{{ site.title | escape }}</a>
+      <nav class="header-menu">
+        <ul>
+          {% for item in site.data.navigation %}
+            <li{% if item.url == page.url %} class="current-menu-item"{% endif %}>
+              <a href="{{ item.url | escape }}"{% if item.url == page.url %} aria-current="page"{% endif %}{% if item.external %} target="_blank" rel="noopener"{% endif %}>{{ item.label | escape }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div id="content-wrapper">
+    <div class="container">
+      {{ content }}
+      {% include cards.html %}
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="container clearfix">
+      <div class="copy"> © 2024 <a href="https://github.com/lanlangdeai" target="_blank" rel="noopener">蓝狼</a></div>
+    </div>
+  </footer>
+  {% if page.url == "/" %}<script src="/js/main.js"></script>{% endif %}
+</body>
+</html>
