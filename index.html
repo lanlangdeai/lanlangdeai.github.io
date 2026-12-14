@@ -33,16 +33,27 @@ sections:
         description: "Laravel,Go,PHP,Python,Vue.js,Java,MySQL,Rust,LK,Elasticsearch,F2E 前端,程序员,Server,Database,DevTools,Computer Science,手机开发,AdonisJS"
 ---
 <section class="sousuo">
-  <div class="search">
-    <div class="search-box">
-      <img class="search-icon" src="">
-      <input type="text" id="txt" class="search-input" placeholder="点击左侧图标可选择搜索引擎；按回车搜索">
-      <button class="search-btn" id="search-btn"><img
-          src="/images/sou0.png"></button>
-    </div>
-    <!-- 搜索引擎 -->
-    <div class="search-engine" style="display: none;">
-      <ul class="search-engine-list"></ul>
-    </div>
-  </div>
+  <form class="search" role="search">
+    <select id="search-engine" aria-label="选择搜索引擎">
+      <option value="local">本地搜索</option>
+      <option value="baidu" data-url="https://www.baidu.com/s?wd=">百度</option>
+      <option value="google" data-url="https://www.google.com/search?q=">Google</option>
+      <option value="bing" data-url="https://cn.bing.com/search?q=">Bing搜索</option>
+      <option value="360" data-url="https://www.so.com/s?q=">360搜索</option>
+      <option value="sogou" data-url="https://www.sogou.com/web?query=">搜狗搜索</option>
+    </select>
+    <input type="search" id="txt" class="search-input" aria-label="搜索关键词" placeholder="搜索名称或描述" autocomplete="off">
+    <button class="search-btn" id="search-btn" type="submit" aria-label="搜索"><img src="/images/sou0.png" alt=""></button>
+  </form>
 </section>
+<div id="search-results" class="nav-cell clearfix" hidden>
+  <h2 role="status"></h2>
+  <ul class="nav-list"></ul>
+</div>
+<template id="category-cards">
+  {% for item in site.data.navigation %}
+    {% if item.external or item.url == page.url %}{% continue %}{% endif %}
+    {% assign category = site.pages | where: "url", item.url | first %}
+    {% include cards.html sections=category.sections %}
+  {% endfor %}
+</template>

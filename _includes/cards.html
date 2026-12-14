@@ -1,4 +1,4 @@
-{% for section in page.sections %}
+{% for section in include.sections %}
   {% if section.hidden %}{% continue %}{% endif %}
   <div class="nav-cell clearfix">
     {% if section.title %}<h2>{{ section.title | escape }}</h2>{% endif %}

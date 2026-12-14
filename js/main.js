@@ -4187,61 +4187,74 @@
     e || (C.jQuery = C.$ = k),
     k
 });
-var searchData = {
-    "thisSearch": "https://www.baidu.com/s?wd=",
-    "thisSearchIcon": "/images/sou1.png",
-    "data": [{
-        name: "百度",
-        url: "https://www.baidu.com/s?wd=",
-        img: "/images/sou1.png"
-    }, {
-        name: "Google",
-        url: "https://www.google.com/search?q=",
-        img: "/images/sou2.png"
-    }, {
-        name: "Bing搜索",
-        url: "https://cn.bing.com/search?q=",
-        img: "/images/sou3.png"
-    }, {
-        name: "360搜索",
-        url: "https://www.so.com/s?q=",
-        img: "/images/sou4.png"
-    }, {
-        name: "搜狗搜索",
-        url: "https://www.sogou.com/web?query=",
-        img: "/images/sou5.png"
-    }]
-};
-var localSearchData = localStorage.getItem("searchData");
-if (localSearchData) {
-    searchData = JSON.parse(localSearchData)
-}
-;$("#txt").keydown(function(e) {
-    if (e.keyCode === 13) {
-        window.open(searchData.thisSearch + $("#txt").val());
+
+(function () {
+    const form = document.querySelector('.search');
+    const engine = document.getElementById('search-engine');
+    const input = document.getElementById('txt');
+    const localPlaceholder = input.placeholder;
+    const results = document.getElementById('search-results');
+    const list = results.querySelector('.nav-list');
+    const status = results.querySelector('[role=status]');
+    const recommendations = document.querySelectorAll('#content-wrapper .nav-cell:not(#search-results)');
+    const categories = document.getElementById('category-cards').content;
+    const cards = [
+        ...document.querySelectorAll('#content-wrapper .nav-list li'),
+        ...categories.querySelectorAll('.nav-list li')
+    ].map(item => ({
+        item,
+        name: item.querySelector('.nav-name').textContent.toLowerCase(),
+        description: item.querySelector('p').textContent.toLowerCase()
+    }));
+
+    function filterCards() {
+        const query = input.value.trim().toLowerCase();
+        const searching = engine.value === 'local' && query !== '';
+        recommendations.forEach(group => { group.hidden = searching; });
+        results.hidden = !searching;
+        list.replaceChildren();
+        if (!searching) return;
+
+        const matches = cards.filter(card => card.name.includes(query) || card.description.includes(query));
+        status.textContent = matches.length ? `找到 ${matches.length} 张卡片` : '未找到匹配的卡片';
+        list.append(...matches.map(card => card.item.cloneNode(true)));
     }
-});
-for (var i = 0; i < searchData.data.length; i++) {
-    $(".search-engine-list").append('<li><img src="' + searchData.data[i].img + '">' + searchData.data[i].name + '</li>')
-}
-;$(".search-icon, .search-engine").hover(function() {
-    $(".search-engine").css("display", "block")
-}, function() {
-    $(".search-engine").css("display", "none")
-});
-$(".search-engine-list li").click(function() {
-    var index = $(this).index();
-    searchData.thisSearchIcon = searchData.data[index].img;
-    $(".search-icon").attr('src', searchData.thisSearchIcon);
-    searchData.thisSearch = searchData.data[index].url;
-    $(".search-engine").css("display", "none");
-    console.log(searchData.data[index].img, searchData.data[index].url);
-    localStorage.searchData = JSON.stringify(searchData)
-});
-$(".search-icon").attr('src', searchData.thisSearchIcon);
-;$("#search-btn").click(function() {
-    var textValue = $("#txt").val();
-    if (textValue) {
-        window.open(searchData.thisSearch + $("#txt").val());
+
+    function updateEngine() {
+        input.placeholder = engine.value === 'local'
+            ? localPlaceholder
+            : '输入搜索关键词';
+        filterCards();
     }
-});
+
+    // 仅恢复新版选择器中的有效选项，旧版缓存包含整份搜索引擎列表。
+    try {
+        const saved = localStorage.getItem('searchEngine');
+        if (Array.from(engine.options).some(option => option.value === saved)) {
+            engine.value = saved;
+        }
+    } catch {
+        // 浏览器禁用存储时仍可使用本地搜索。
+    }
+    updateEngine();
+    engine.addEventListener('change', () => {
+        updateEngine();
+        input.focus();
+        try {
+            localStorage.setItem('searchEngine', engine.value);
+        } catch {
+            // 当前页面仍使用选中的引擎。
+        }
+    });
+    input.addEventListener('input', filterCards);
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        const query = input.value.trim();
+        const url = engine.selectedOptions[0].dataset.url;
+        if (url && query) {
+            window.open(url + encodeURIComponent(query), '_blank', 'noopener');
+        } else {
+            filterCards();
+        }
+    });
+})();
